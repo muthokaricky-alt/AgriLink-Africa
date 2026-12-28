@@ -1,0 +1,21 @@
+# npm
+node_modules/
+npm-debug.log*
+.npm/
+
+# build output
+.next/
+out/
+*.tsbuildinfo
+
+# local secrets and tools
+.env
+.env*.local
+.wrangler/
+
+# AI agent docs
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.claude/
+.cursor/
