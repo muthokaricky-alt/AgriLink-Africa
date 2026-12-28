@@ -1,34 +1,71 @@
-# AgriLink Africa website
-Next.js (App Router, TypeScript) static site. Venture status: concept / pre-validation.
+<div align="center">
 
-## Run locally (Node 20.9+)
-    npm install
-    npm run dev      # http://localhost:3000
-    npm run build    # output in out/
+# AgriLink Africa
 
-## Push to GitHub
-    git init && git add . && git commit -m "Initial website"
-    git branch -M main
-    git remote add origin https://github.com/muthokaricky-alt/AgirLink-Africa.git
-    git push -u origin main
+**Connecting crop farmers, buyers and agricultural services, starting in Kenya.**
 
-## Deploy on Cloudflare Pages
-Workers & Pages > Create > Pages > Connect to Git. Build command `npm run build`, output directory `out`,
-variable `NODE_VERSION=22`. After the first deploy set `NEXT_PUBLIC_SITE_URL` to the site URL and redeploy.
+![Status](https://img.shields.io/badge/status-pre--validation-b8d65a)
+![Next.js](https://img.shields.io/badge/Next.js-123d2b?logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-123d2b?logo=typescript&logoColor=white)
 
-## Connect the form
-    cd worker
-    npx wrangler kv namespace create SUBMISSIONS   # paste the id into wrangler.toml
-    # set SITE_ORIGIN to the exact site URL, no trailing slash
-    npx wrangler deploy
-Set `NEXT_PUBLIC_FORM_ENDPOINT` to the Worker URL in Pages and redeploy. Read submissions in the Cloudflare
-dashboard under KV. Without the variable the form runs in a clearly labelled demo mode.
-Spam protection: hidden honeypot, origin check, size limit, per-IP rate limit. Add Turnstile if spam appears.
+</div>
 
-Pages serves static files; the Worker holds the only server code. Cloudflare also supports static assets on
-Workers, which is an alternative if you want one deployment for both.
+---
 
-## Before launch
-- Replace hello@example.com; have the privacy and terms drafts reviewed; check ODPC registration duties.
-- Confirm the name and domain are available. Add your own or properly licensed photos (none are included).
-- Add a 1200x630 app/opengraph-image.png for link previews.
+## Overview
+
+AgriLink Africa is an agritech venture in development. Farm records are often scattered, buyers can be hard to reach and agricultural services are spread across many channels. AgriLink aims to bring these into one practical journey for smallholder farmers.
+
+This repository holds the venture's public website, which presents the concept and gathers early interest.
+
+## What the website offers
+
+| Section | Description |
+| --- | --- |
+| **The problem** | The gap between a good harvest and a good sale |
+| **The approach** | Farm intelligence, market connections, access to services and supply-chain insight |
+| **How it works** | A staged journey from farm profile to buyer connection |
+| **Audiences** | Farmers and cooperatives, buyers, suppliers and partners |
+| **Roadmap** | A Kenya-first plan: discovery, pilot, then growth |
+| **Get involved** | A validated interest form, in demo mode until an endpoint is connected |
+| **Legal** | Draft privacy and terms pages |
+
+## Principles
+
+- **Farmers first:** solve a real, costly problem before adding features.
+- **Built for real conditions:** affordable phones and patchy networks.
+- **Consent-based:** data is shared only with permission.
+- **Honest:** planned features are labelled, with no guaranteed prices, buyers or yields.
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Framework | Next.js (App Router), static export |
+| UI | React and TypeScript |
+| Styling | Plain CSS with custom properties |
+| Typography | Bricolage Grotesque, self-hosted through Fontsource |
+| Form handling | Cloudflare Worker with KV storage (included, not yet deployed) |
+| Hosting target | Cloudflare Pages |
+
+## Future improvements
+
+**Website**
+
+- Deploy the site and connect the interest form
+- Add licensed agricultural photography and a social preview image
+- Add a real contact address and legally reviewed privacy and terms pages
+- Add Cloudflare Turnstile if spam becomes a problem
+- Add Swahili language support
+
+**Platform (planned, subject to field research)**
+
+- Farmer profiles and crop records
+- Produce listings, buyer requests and assisted matching
+- A console for cooperatives and buyers
+- Locally reviewed crop guidance
+- SMS or USSD access, if farmers need it
+
+## Founder
+
+**Rick Muthoka Kyalo**, Strathmore University
